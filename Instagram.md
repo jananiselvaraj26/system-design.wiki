@@ -13,7 +13,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;Storage for a month=500*10^12*30=15PB <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Storage for a year =15PB*12=180PB <br>
 		
-# **3. Data model**<br>
+# **3. Data Model**
 &emsp; 1.User -One user can follow many users <br>
 &emsp; 2. Photo <br>
 &emsp; 3. Follower-many followers can follow one user <br>
@@ -39,7 +39,7 @@
 &emsp;&emsp;			□ From FK userId<br>
 &emsp;&emsp;				□ To FK userId<br>
 	
-**# Components<br>**
+# **4. Components**
 &emsp;		○ Database which stores metadata<br>
 &emsp;&emsp;			1. Read heavy application <br>
 &emsp;&emsp;&emsp;&emsp;				□ Needs multiple replica of the Database -> higher scalability -> higher throughputs<br>
