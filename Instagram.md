@@ -4,7 +4,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;3.Generate a news feed<br>
 &nbsp;&nbsp;&nbsp;&nbsp;4.List the news feed<br>
 # **2. Back of envelope calculation**
- &nbsp;&nbsp;&nbsp;&nbsp; No of users =100 million users <br>
+&nbsp;&nbsp;&nbsp;&nbsp; No of users =100 million users <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Total no of active users=10million users <br>
 &nbsp;&nbsp;&nbsp;&nbsp;Each active users avg 10 photos per day <br>
 &nbsp;&nbsp;&nbsp;&nbsp; Each photo- 5MB <br>
@@ -14,38 +14,38 @@
 &nbsp;&nbsp;&nbsp;&nbsp;Storage for a year =15PB*12=180PB <br>
 		
 # **3. Data model**<br>
-		○ User -One user can follow many users
-		○ Photo
-		○ Follower-many followers can follow one user
-		Many to many relationship b/w users
-		An user can have many photos
-		Choice of DB :RDMS because of relationship
+&emsp; 1.User -One user can follow many users <br>
+&emsp; 2. Photo <br>
+&emsp; 3. Follower-many followers can follow one user <br>
+&emsp;&emsp;&emsp; -Many to many relationship b/w users <br>
+&emsp;&emsp;&emsp; -An user can have many photos <br>
+**Choice of DB :RDMS because of relationship**
 		
-		○ Tables
-			1. User 
-				□ Id
-				□ Name
-				□ Email
-				□ Phone number
-				□ Location
-				□ title
-			2. Photo (actual photo stored in S3 bucket)
-				□ Id(PK)
-				□ userId(FK referencing user)
-				□ Caption
-				□ Location
-				□ Link(object storage link)
-			3. Followers
-				□ From FK userId
-				□ To FK userId
+**# Tables**<br>
+&emsp;			1. User<br> 
+&emsp;&emsp;			□ Id<br>
+&emsp;&emsp;			□ Name<br>
+&emsp;&emsp;			□ Email<br>
+&emsp;&emsp;				□ Phone number<br>
+&emsp;&emsp;				□ Location<br>
+&emsp;&emsp;				□ title<br>
+&emsp;			2. Photo (actual photo stored in S3 bucket)<br>
+&emsp;&emsp;				□ Id(PK)<br>
+&emsp;&emsp;				□ userId(FK referencing user)<br>
+&emsp;&emsp;				□ Caption<br>
+&emsp;&emsp;				□ Location<br>
+&emsp;&emsp;				□ Link(object storage link)<br>
+&emsp;			3. Followers<br>
+&emsp;&emsp;			□ From FK userId<br>
+&emsp;&emsp;				□ To FK userId<br>
 	
-	• Components
-		○ Database which stores metadata
-			1. Read heavy application 
-				□ Needs multiple replica of the Database -> higher scalability -> higher throughputs
-		○ Object Storage
-		○ Application Server
-			1. App server(Read)
-				□ Cache b/w app server and database frequently accessed data can be stored in memory cache(Redis ) write through cache
-			2 .App server(write)
-		○ Load balancer which does both load balancer and routing
+**# Components<br>**
+&emsp;		○ Database which stores metadata<br>
+&emsp;&emsp;			1. Read heavy application <br>
+&emsp;&emsp;&emsp;&emsp;				□ Needs multiple replica of the Database -> higher scalability -> higher throughputs<br>
+&emsp;		○ Object Storage<br>
+&emsp;	○ Application Server<br>
+&emsp;&emsp;			1. App server(Read)<br>
+&emsp;&emsp;&emsp;&emsp;				□ Cache b/w app server and database frequently accessed data can be stored in memory cache(Redis ) write through cache<br>
+&emsp;&emsp;			2 .App server(write)<br>
+&emsp;		○ Load balancer which does both load balancer and routing
