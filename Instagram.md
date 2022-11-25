@@ -50,6 +50,6 @@
 &emsp;&emsp;			2 .App server(write)<br>
 &emsp;		○ Load balancer which does both load balancer and routing
 
-# **5.News Feed Generation **
+# **5. News Feed Generation**
 ![image](https://user-images.githubusercontent.com/88244041/204055737-0e5d08f4-9f3e-446a-b5ab-a71f592e94b3.png)
 
